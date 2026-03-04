@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Académico | Universidad Nacional del Suroccidente</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="login-bg">
+
+  <main class="container min-vh-100 d-flex align-items-center justify-content-center">
+    <div class="login-wrap">
+
+      <div class="brand-center">
+        <img src="assets/logo.png" alt="Logo Universidad" class="brand-logo brand-logo--seal">
+        <div class="brand-name">Universidad Nacional del Suroccidente</div>
+        <div class="brand-sub">Sistema de Información Académica</div>
+      </div>
+
+      <!-- ═══════════════════════════════════
+           CARD LOGIN NORMAL
+      ═══════════════════════════════════ -->
+      <div class="login-card" id="loginCard">
+        <h1 class="login-title">Iniciar sesión</h1>
+        <p class="login-subtitle">Acceso con credenciales institucionales</p>
+
+        <!-- BOTÓN HUELLA (solo aparece si hay huella registrada) -->
+        <div id="fingerprintLogin" class="fingerprint-login-box" style="display:none;">
+          <button type="button" id="btnFingerprintLogin" class="fingerprint-btn" title="Iniciar sesión con huella">
+            <div class="fingerprint-icon-wrap">
+              <svg class="fingerprint-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 1C8.1 1 5 4.1 5 8c0 1.9.7 3.7 2 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M17 3c1.3 1.3 2 3.1 2 5 0 3.9-3.1 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M12 5c-1.7 0-3 1.3-3 3v1c0 1.7 1.3 3 3 3s3-1.3 3-3V8c0-1.7-1.3-3-3-3z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M12 9v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M7 17c1.4 1.2 3.1 2 5 2s3.6-.8 5-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M9 20.5c.9.3 1.9.5 3 .5s2.1-.2 3-.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="fingerprint-label">Iniciar con huella</div>
+            <div class="fingerprint-sublabel">Toca para autenticarte</div>
+          </button>
+          <div class="fingerprint-divider">
+            <span class="divider-line"></span>
+            <span class="divider-text">o ingresa con credenciales</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <form id="loginForm" class="mt-3" novalidate>
+
+          <label class="form-label" for="email">Correo institucional</label>
+          <div class="field">
+            <span class="icon" aria-hidden="true">✉</span>
+            <input
+              id="email"
+              type="email"
+              class="form-control form-control-lg input-uni input-icon"
+              placeholder="usuario@universidad.edu"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <label class="form-label mt-3" for="password">Contraseña</label>
+          <div class="field">
+            <span class="icon" aria-hidden="true">🔒</span>
+            <input
+              id="password"
+              type="password"
+              class="form-control form-control-lg input-uni input-icon"
+              placeholder="Escribe tu contraseña"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" id="togglePass" class="icon-btn" aria-label="Mostrar contraseña">
+              👁
+            </button>
+          </div>
+
+          <div class="hint" id="passHint"></div>
+
+          <!-- CAPTCHA -->
+          <div class="captcha-box mt-3">
+            <div class="captcha-left">
+              <input class="form-check-input" type="checkbox" id="captchaCheck">
+            </div>
+            <div class="captcha-middle">
+              <div class="captcha-title">No soy un robot</div>
+              <div class="captcha-sub">Verificación de seguridad</div>
+            </div>
+            <div class="captcha-right">
+              <div class="captcha-mini">CAPTCHA</div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="remember">
+              <label class="form-check-label" for="remember">Recordarme</label>
+            </div>
+            <a href="#" id="forgot" class="link-uni">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <div id="msg" class="alert alert-info py-2 d-none mt-3" role="alert"></div>
+
+          <button id="btnLogin" class="btn btn-uni-primary btn-lg w-100 mt-3" type="submit" disabled>
+            Entrar
+          </button>
+
+          <!-- Registrar huella después de login -->
+          <div id="registerFingerprintBox" class="register-fingerprint-box mt-3" style="display:none;">
+            <div class="register-fp-inner">
+              <div class="register-fp-icon">🔐</div>
+              <div class="register-fp-text">
+                <div class="register-fp-title">¿Activar inicio con huella?</div>
+                <div class="register-fp-sub">La próxima vez podrás entrar solo con tu huella</div>
+              </div>
+              <button type="button" id="btnRegisterFingerprint" class="btn-register-fp">Activar</button>
+              <button type="button" id="btnSkipFingerprint" class="btn-skip-fp">Omitir</button>
+            </div>
+          </div>
+
+          <div class="tiny">
+            Acceso restringido • Uso exclusivo de la comunidad universitaria
+          </div>
+        </form>
+      </div>
+
+      <!-- ═══════════════════════════════════
+           PANTALLA DE ESCANEO DE HUELLA
+      ═══════════════════════════════════ -->
+      <div class="login-card fingerprint-scan-card" id="fingerprintScanCard" style="display:none;">
+        <div class="fp-scan-content">
+          <div class="fp-scan-animation" id="fpScanAnim">
+            <svg class="fp-scan-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="54" stroke="rgba(29,78,216,.15)" stroke-width="2"/>
+              <circle cx="60" cy="60" r="42" stroke="rgba(29,78,216,.10)" stroke-width="1.5"/>
+              <path d="M60 20C38 20 20 38 20 60c0 10 3.5 19 9.5 26" stroke="rgba(29,78,216,.35)" stroke-width="2.5" stroke-linecap="round" class="fp-arc fp-arc1"/>
+              <path d="M90 34c6 7 10 16 10 26 0 22-18 40-40 40" stroke="rgba(29,78,216,.35)" stroke-width="2.5" stroke-linecap="round" class="fp-arc fp-arc2"/>
+              <path d="M60 35c-14 0-25 11-25 25v5c0 14 11 25 25 25s25-11 25-25v-5c0-14-11-25-25-25z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="fp-main"/>
+              <path d="M60 45c-8 0-15 7-15 15v3c0 8 7 15 15 15s15-7 15-15v-3c0-8-7-15-15-15z" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="fp-inner"/>
+              <path d="M60 55v10" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="fp-center"/>
+              <line x1="10" y1="60" x2="110" y2="60" stroke="rgba(29,78,216,.6)" stroke-width="2" class="fp-scan-line"/>
+            </svg>
+          </div>
+          <h2 class="fp-scan-title" id="fpScanTitle">Coloca tu huella</h2>
+          <p class="fp-scan-sub" id="fpScanSub">Posiciona tu dedo en el sensor biométrico</p>
+          <div class="fp-scan-progress" id="fpProgress" style="display:none;">
+            <div class="fp-progress-track">
+              <div class="fp-progress-fill" id="fpProgressFill"></div>
+            </div>
+            <span class="fp-progress-label" id="fpProgressLabel">Verificando...</span>
+          </div>
+          <button type="button" id="btnCancelFP" class="btn-cancel-fp">← Volver al login</button>
+        </div>
+      </div>
+
+      <div class="login-footer">© 2026 • Universidad Nacional del Suroccidente</div>
+
+    </div>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
