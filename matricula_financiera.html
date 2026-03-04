@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matrícula Financiera | Portal Académico</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/matricula_financiera.css" />
+</head>
+
+<body class="page-bg">
+
+  <header class="topbar">
+    <a class="brand" href="dashboard.html">
+      <img src="assets/logo.png" alt="Logo Universidad">
+      <div class="brand-txt">
+        <div class="t1">Portal Académico</div>
+        <div class="t2">Universidad Nacional del Suroccidente</div>
+      </div>
+    </a>
+    <div class="userbox">
+      <button class="userbtn" id="userBtn" type="button" aria-expanded="false">
+        <img id="userAvatarTop" class="userAvatar" alt="Foto" />
+        <div class="usermeta">
+          <div id="userNameTop" class="uname">Estudiante</div>
+          <div id="userEmailTop" class="umail">correo@universidad.edu</div>
+        </div>
+        <span class="caret">▾</span>
+      </button>
+      <div class="usermenu" id="userMenu" aria-hidden="true">
+        <div class="usermini">
+          <img id="userAvatarMini" class="userMiniAvatar" alt="Foto" />
+          <div>
+            <div id="userNameMini" class="userMiniName">Estudiante</div>
+            <div id="userEmailMini" class="userMiniEmail">correo@universidad.edu</div>
+          </div>
+        </div>
+        <a class="menuitem" href="perfil.html">Mi perfil</a>
+        <a class="menuitem" href="dashboard.html">Dashboard</a>
+        <button class="menuitem danger" id="logoutBtnTop" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <aside class="sidebar">
+      <div class="sideHead">
+        <div class="sideTitle">Menú estudiante</div>
+        <div class="sideSub">Navegación</div>
+      </div>
+      <div class="folders">
+        <section class="folder" data-folder>
+          <button type="button" class="folderBtn">
+            <span class="fleft"><span class="ficon">📁</span>Académico</span><span>▾</span>
+          </button>
+          <div class="folderItems">
+            <a href="notas.html">📊 Notas</a>
+            <a href="horario.html">📅 Horario</a>
+            <a href="calendario.html">🗓️ Calendario</a>
+          </div>
+        </section>
+        <section class="folder open" data-folder>
+          <button type="button" class="folderBtn">
+            <span class="fleft"><span class="ficon">📁</span>Matrícula</span><span>▾</span>
+          </button>
+          <div class="folderItems">
+            <a class="active" href="matricula_financiera.html">💳 Matrícula financiera</a>
+            <a href="matricula.html">📚 Matrícula académica</a>
+          </div>
+        </section>
+        <section class="folder" data-folder>
+          <button type="button" class="folderBtn">
+            <span class="fleft"><span class="ficon">📁</span>Documentos</span><span>▾</span>
+          </button>
+          <div class="folderItems">
+            <a href="certificados.html">📄 Certificados</a>
+          </div>
+        </section>
+      </div>
+      <div class="sideDivider"></div>
+      <div class="sideOptions">
+        <div class="optTitle">Opciones</div>
+        <a class="optLink" href="dashboard.html">Dashboard</a>
+        <button class="optLink danger" id="logoutBtnSide" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main">
+
+      <section class="hero">
+        <div>
+          <h1 class="h1">Matrícula financiera</h1>
+          <p class="hsub">Liquidación, pagos, factura e impresión de recibo oficial.</p>
+        </div>
+        <div class="heroRight">
+          <div class="pill"><div class="p1">Estado</div><div class="p2" id="finEstado">—</div></div>
+          <div class="pill"><div class="p1">Créditos</div><div class="p2" id="finCreditos">—</div></div>
+          <div class="pill"><div class="p1">Total</div><div class="p2" id="finTotal">—</div></div>
+          <div class="pill"><div class="p1">Saldo</div><div class="p2" id="finSaldo">—</div></div>
+        </div>
+      </section>
+
+      <div class="alertx" id="alertBox" aria-live="polite" hidden></div>
+
+      <section class="card">
+        <div class="cardHead">
+          <div><div class="cardTitle">👤 Información del estudiante</div><div class="cardMeta" id="finPeriodo">—</div></div>
+          <button class="btnRecalc" id="btnRecalcular" type="button" style="display:none;">🔄 Recalcular con materias seleccionadas</button>
+        </div>
+        <div class="infoGrid" id="studentInfo"></div>
+      </section>
+
+      <section class="card">
+        <div class="cardHead">
+          <div><div class="cardTitle">📋 Detalle de liquidación</div><div class="cardMeta" id="finFecha">—</div></div>
+        </div>
+        <div class="tableWrap">
+          <table class="tablex">
+            <thead><tr><th>Concepto</th><th class="num">Cantidad</th><th class="num">Valor unitario</th><th class="num">Subtotal</th></tr></thead>
+            <tbody id="tbodyDetalle"></tbody>
+            <tfoot><tr class="totalRow"><td colspan="3">TOTAL A PAGAR</td><td class="num" id="footTotal">$0</td></tr></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid2">
+        <section class="card">
+          <div class="cardHead"><div class="cardTitle">💳 Realizar pago</div></div>
+          <div id="pagoForm">
+            <div class="formField"><label>Monto a pagar ($)</label><input type="number" id="pagoMonto" min="1000" step="1000" placeholder="Ej: 500000" /></div>
+            <div class="formField"><label>Método de pago</label><select id="pagoMetodo"><option value="">Selecciona método…</option><option value="PSE - Débito bancario">PSE - Débito bancario</option><option value="Tarjeta crédito/débito">Tarjeta de crédito/débito</option><option value="Efectivo - Referencia">Efectivo - Referencia de pago</option><option value="Transferencia bancaria">Transferencia bancaria</option></select></div>
+            <div class="formField"><label>Referencia / Observación (opcional)</label><input type="text" id="pagoRef" placeholder="Ej: Pago cuota 1, recibo #1234" /></div>
+            <button class="btnPrimary btnFull" id="btnPagar" type="button" disabled>Confirmar pago</button>
+          </div>
+          <div id="pagadoMsg" style="display:none;text-align:center;padding:28px;">
+            <div style="font-size:52px;">✅</div>
+            <div style="font-weight:950;font-size:16px;margin-top:10px;">Matrícula financiera pagada</div>
+            <div style="color:#64748B;font-size:13px;margin-top:6px;">Tu matrícula financiera está al día. Ya puedes realizar tu matrícula académica.</div>
+            <a href="matricula.html" class="btnPrimary" style="display:inline-block;text-decoration:none;padding:12px 20px;margin-top:14px;">📚 Ir a matrícula académica →</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="cardHead"><div class="cardTitle">📜 Historial de pagos</div><div class="cardMeta" id="pagosCount">0 pagos</div></div>
+          <div id="pagosEmpty" style="color:#64748B;font-weight:800;font-size:13px;padding:14px;">No se han registrado pagos aún.</div>
+          <div id="pagosList"></div>
+        </section>
+      </section>
+
+      <section class="card">
+        <div class="cardHead"><div><div class="cardTitle">🧾 Factura de matrícula</div><div class="cardMeta">Recibo oficial con código de barras</div></div></div>
+        <p style="color:#64748B;font-size:13px;margin-bottom:14px;line-height:1.5;">Genera tu recibo de pago con los 3 talones oficiales (banco, estudiante y universidad). Se ajusta a <strong>tamaño carta</strong>. Puedes imprimirlo directamente o guardarlo como PDF usando la opción <em>"Guardar como PDF"</em> en la ventana de impresión del navegador.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btnPrimary" id="btnGenFactura" type="button">🖨️ Generar e imprimir factura</button>
+          <button class="btnGhost" id="btnDescargarTxt" type="button">📥 Descargar recibo (.txt)</button>
+        </div>
+      </section>
+
+      <footer class="foot">© 2026 • Universidad Nacional del Suroccidente • Portal Académico</footer>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/matricula_financiera.js"></script>
+</body>
+</html>

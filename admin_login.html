@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Panel Administrativo</title>
+
+<link rel="stylesheet" href="css/admin.css">
+
+</head>
+
+<body class="adminLoginBg">
+
+<div class="adminLoginCard">
+
+<img src="assets/logo.png" class="adminLogo">
+
+<h2>Panel Administrativo</h2>
+
+<p>Universidad Nacional del Suroccidente</p>
+
+<input id="adminUser" placeholder="Usuario administrador">
+
+<input id="adminPass" type="password" placeholder="Contraseña">
+
+<button id="btnAdminLogin">
+Ingresar
+</button>
+
+</div>
+
+<script>
+
+document.getElementById("btnAdminLogin").onclick=function(){
+
+localStorage.setItem("sea_admin","1");
+
+window.location.href="admin_dashboard.html";
+
+};
+
+</script>
+
+</body>
+</html>

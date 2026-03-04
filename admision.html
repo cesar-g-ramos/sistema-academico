@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admisiones | Universidad</title>
+
+<link rel="stylesheet" href="css/admision.css">
+
+</head>
+
+<body>
+
+<header class="admHeader">
+
+<h2>Admisiones Universitarias</h2>
+
+</header>
+
+<main class="admMain">
+
+<section class="admCard">
+
+<h3>Formulario de inscripción</h3>
+
+<input id="aspNombre" placeholder="Nombre completo">
+
+<input id="aspEmail" placeholder="Correo electrónico">
+
+<select id="aspPrograma">
+
+<option>Ingeniería de Sistemas</option>
+<option>Ingeniería Civil</option>
+<option>Administración de Empresas</option>
+<option>Derecho</option>
+<option>Contaduría Pública</option>
+
+</select>
+
+<button id="btnPostular">
+Enviar solicitud
+</button>
+
+<div id="admToast"></div>
+
+</section>
+
+<section class="admCard">
+
+<h3>Solicitudes registradas</h3>
+
+<div id="aspirantesList"></div>
+
+</section>
+
+</main>
+
+<script src="js/admision.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Perfil | Portal Académico</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/perfil.css" />
+</head>
+
+<body class="page-bg">
+  <header class="topbar">
+    <a class="brand" href="dashboard.html">
+      <img src="assets/logo.png" alt="Logo Universidad">
+      <div class="brand-txt">
+        <div class="t1">Portal Académico</div>
+        <div class="t2">Universidad Nacional del Suroccidente</div>
+      </div>
+    </a>
+    <div class="userbox">
+      <button class="userbtn" id="userBtn" type="button" aria-expanded="false">
+        <img id="userAvatarTop" class="userAvatar" alt="Foto" />
+        <div class="usermeta">
+          <div id="userNameTop" class="uname">Estudiante</div>
+          <div id="userEmailTop" class="umail">correo@universidad.edu</div>
+        </div>
+        <span class="caret">▾</span>
+      </button>
+      <div class="usermenu" id="userMenu" aria-hidden="true">
+        <div class="usermini">
+          <img id="userAvatarMini" class="userMiniAvatar" alt="Foto" />
+          <div>
+            <div id="userNameMini" class="userMiniName">Estudiante</div>
+            <div id="userEmailMini" class="userMiniEmail">correo@universidad.edu</div>
+          </div>
+        </div>
+        <a class="menuitem" href="dashboard.html">Dashboard</a>
+        <button class="menuitem danger" id="logoutBtnTop" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="sidebar">
+      <div class="sideHead">
+        <div class="sideTitle">Menú estudiante</div>
+        <div class="sideSub">Navegación</div>
+      </div>
+      <div class="folders">
+        <section class="folder" data-folder>
+          <button type="button" class="folderBtn">
+            <span class="fleft"><span class="ficon">📁</span>Académico</span><span>▾</span>
+          </button>
+          <div class="folderItems">
+            <a href="notas.html">📊 Notas</a>
+            <a href="horario.html">📅 Horario</a>
+            <a href="calendario.html">🗓️ Calendario</a>
+          </div>
+        </section>
+        <section class="folder" data-folder>
+          <button type="button" class="folderBtn">
+            <span class="fleft"><span class="ficon">📁</span>Matrícula</span><span>▾</span>
+          </button>
+          <div class="folderItems">
+            <a href="matricula_financiera.html">💳 Matrícula financiera</a>
+            <a href="matricula.html">📚 Matrícula académica</a>
+          </div>
+        </section>
+        <section class="folder" data-folder>
+          <button type="button" class="folderBtn">
+            <span class="fleft"><span class="ficon">📁</span>Documentos</span><span>▾</span>
+          </button>
+          <div class="folderItems">
+            <a href="certificados.html">📄 Certificados</a>
+          </div>
+        </section>
+      </div>
+      <div class="sideDivider"></div>
+      <div class="sideOptions">
+        <div class="optTitle">Opciones</div>
+        <a class="optLink" href="dashboard.html">Dashboard</a>
+        <button class="optLink danger" id="logoutBtnSide" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main">
+      <section class="hero">
+        <div class="heroLeft">
+          <div class="avatarWrap">
+            <img id="profileAvatar" class="profileAvatar" alt="Foto perfil" />
+            <button class="avatarEdit" id="btnPhoto" type="button" title="Cambiar foto">✎</button>
+            <input type="file" id="photoInput" accept="image/*" hidden>
+          </div>
+          <div class="heroTxt">
+            <h1 id="profileName" class="pname">Estudiante</h1>
+            <div id="profileEmail" class="pmail">correo@universidad.edu</div>
+            <div class="ptag">Datos personales</div>
+          </div>
+        </div>
+        <div class="heroRight">
+          <div class="secNote">Aquí puedes actualizar únicamente los datos permitidos.<br>Los datos oficiales se gestionan por la institución.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="tabs">
+          <button class="tab active" id="tabPerfil" type="button">Perfil</button>
+          <button class="tab" id="tabPass" type="button">Actualizar contraseña</button>
+        </div>
+
+        <div id="panelPerfil">
+          <div class="section">
+            <div class="sectionHead"><div class="sectionTitle">Datos oficiales</div><div class="sectionPill">Solo lectura</div></div>
+            <div class="grid readonly">
+              <div class="field"><label>Tipo de documento</label><input id="ro_tipoDoc" type="text" disabled></div>
+              <div class="field"><label>Identificación</label><input id="ro_identificacion" type="text" disabled></div>
+              <div class="field"><label>Fecha de nacimiento</label><input id="ro_fechaNac" type="text" disabled></div>
+              <div class="field"><label>País de nacimiento</label><input id="ro_paisNac" type="text" disabled></div>
+              <div class="field"><label>Departamento de nacimiento</label><input id="ro_deptoNac" type="text" disabled></div>
+              <div class="field"><label>Ciudad de nacimiento</label><input id="ro_ciudadNac" type="text" disabled></div>
+              <div class="field"><label>Nombre</label><input id="ro_nombre" type="text" disabled></div>
+              <div class="field"><label>Apellido</label><input id="ro_apellido" type="text" disabled></div>
+            </div>
+            <p class="mutedNote">Estos datos son oficiales y no pueden modificarse desde el portal.</p>
+          </div>
+
+          <div class="section">
+            <div class="sectionHead"><div class="sectionTitle">Datos actualizables</div><div class="sectionPill editable">Editable</div></div>
+            <div class="grid">
+              <div class="field"><label>Sexo</label><select id="ed_sexo"><option value="">Selecciona…</option><option>Femenino</option><option>Masculino</option><option>Otro</option></select></div>
+              <div class="field"><label>Estado civil</label><select id="ed_estadoCivil"><option value="">Selecciona…</option><option>Soltero(a)</option><option>Casado(a)</option><option>Unión libre</option><option>Divorciado(a)</option><option>Viudo(a)</option></select></div>
+              <div class="field"><label>¿Tiene hijos?</label><select id="ed_hijos"><option value="">Selecciona…</option><option>Sí</option><option>No</option></select></div>
+              <div class="field"><label>Celular</label><input id="ed_celular" type="text" placeholder="Ej: 3001234567"></div>
+              <div class="field"><label>País de residencia</label><input id="ed_paisRes" type="text" placeholder="Ej: Colombia"></div>
+              <div class="field"><label>Departamento de residencia</label><input id="ed_deptoRes" type="text" placeholder="Ej: Bolívar"></div>
+              <div class="field"><label>Ciudad de residencia</label><input id="ed_ciudadRes" type="text" placeholder="Ej: Cartagena"></div>
+              <div class="field"><label>Barrio</label><input id="ed_barrio" type="text" placeholder="Ej: Manga"></div>
+              <div class="field span2"><label>Dirección</label><input id="ed_direccion" type="text" placeholder="Ej: Calle 00 #00-00"></div>
+            </div>
+            <div class="actions">
+              <button class="btnPrimary" id="btnActualizar" type="button">Actualizar datos</button>
+              <button class="btnGhost" id="btnRevertir" type="button">Revertir cambios</button>
+            </div>
+            <div id="msgPerfil" class="toastMsg" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div id="panelPass" class="section" style="display:none;">
+          <div class="sectionHead"><div class="sectionTitle">Actualización de contraseña</div><div class="sectionPill editable">Seguridad</div></div>
+          <p class="mutedNote">Recomendación: mínimo 8 caracteres, mayúscula, número y símbolo.</p>
+          <div class="grid">
+            <div class="field"><label>Nueva contraseña</label><div class="passWrap"><input id="pw1" type="password" placeholder="Nueva contraseña"><button class="passEye" id="eye1" type="button">👁</button></div></div>
+            <div class="field"><label>Confirmar nueva contraseña</label><div class="passWrap"><input id="pw2" type="password" placeholder="Confirmar contraseña"><button class="passEye" id="eye2" type="button">👁</button></div></div>
+          </div>
+          <div class="actions">
+            <button class="btnPrimary" id="btnGuardarPass" type="button">Guardar</button>
+            <button class="btnGhost" id="btnLimpiarPass" type="button">Limpiar</button>
+            <button class="btnDanger" id="btnCancelarPass" type="button">Cancelar</button>
+          </div>
+          <div id="msgPass" class="toastMsg" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <footer class="foot">© 2026 • Universidad Nacional del Suroccidente • Portal Académico</footer>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/perfil.js"></script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+:root{
+  --bg1:#07162E;
+  --bg2:#0B2A55;
+  --accent:#1D4ED8;
+  --gold:#C7A44A;
+
+  --text:#0F172A;
+  --muted:#64748B;
+
+  --glass: rgba(255,255,255,.78);
+  --glass2: rgba(255,255,255,.92);
+
+  --shadow: 0 28px 80px rgba(2,6,23,.22);
+  --shadow2: 0 14px 34px rgba(2,6,23,.14);
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+}
+
+.login-bg{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 540px at 15% 15%, rgba(199,164,74,.18), transparent 60%),
+    radial-gradient(900px 540px at 85% 10%, rgba(29,78,216,.22), transparent 60%),
+    linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 45%, #F5F8FF 140%);
+}
+
+/* Wrap */
+.login-wrap{
+  width: min(640px, 92vw);
+  padding: 28px 0;
+}
+
+/* Marca */
+.brand-center{
+  text-align:center;
+  margin-bottom: 18px;
+}
+.brand-logo{
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  padding: 14px;
+  background: rgba(255,255,255,.90);
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow: var(--shadow2);
+}
+.brand-logo--seal{ border-radius: 999px; }
+
+.brand-name{
+  margin-top: 12px;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: .2px;
+  color: rgba(255,255,255,.96);
+  text-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.brand-sub{
+  font-size: 13px;
+  color: rgba(255,255,255,.72);
+  margin-top: 3px;
+}
+
+/* Card */
+.login-card{
+  border-radius: 26px;
+  padding: 28px;
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,.40);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  position: relative;
+}
+.login-card::before{
+  content:"";
+  position:absolute;
+  left:-20%;
+  top:-40%;
+  width: 140%;
+  height: 70%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.65), transparent 55%);
+  opacity: .45;
+  pointer-events:none;
+}
+
+/* Títulos */
+.login-title{
+  font-size: 26px;
+  font-weight: 900;
+  margin: 0;
+}
+.login-title::after{
+  content:"";
+  display:block;
+  width: 74px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), rgba(199,164,74,.25));
+}
+.login-subtitle{
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.form-label{
+  font-weight: 800;
+  font-size: 13px;
+  color: #111827;
+}
+
+/* Inputs */
+.field{ position: relative; }
+
+.icon{
+  position:absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity:.75;
+  font-size: 16px;
+}
+
+.input-uni{
+  border-radius: 16px;
+  border: 1px solid rgba(15,23,42,.12);
+  padding: 14px 16px;
+  font-size: 15px;
+  background: var(--glass2);
+  box-shadow: 0 10px 18px rgba(2,6,23,.06);
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+
+.input-icon{
+  padding-left: 44px !important;
+  padding-right: 56px !important;
+}
+
+.input-uni:focus{
+  border-color: rgba(29,78,216,.45);
+  box-shadow: 0 0 0 5px rgba(29,78,216,.14), 0 12px 22px rgba(2,6,23,.10);
+}
+
+/* Ojito */
+.icon-btn{
+  position:absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: rgba(255,255,255,.92);
+  cursor: pointer;
+}
+.icon-btn:hover{
+  box-shadow: 0 12px 18px rgba(2,6,23,.10);
+}
+
+/* Hint */
+.hint{
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* CAPTCHA */
+.captcha-box{
+  border-radius: 18px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: rgba(248,250,252,.92);
+  padding: 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  box-shadow: 0 14px 22px rgba(2,6,23,.06);
+}
+.captcha-left{ width: 34px; display:flex; justify-content:center; }
+.captcha-title{ font-weight: 900; font-size: 15px; }
+.captcha-sub{ font-size: 12px; color: var(--muted); margin-top: 2px; }
+.captcha-right{
+  width: 98px; height: 54px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(15,23,42,.10);
+  display:flex; align-items:center; justify-content:center;
+}
+.captcha-mini{
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .9px;
+  color:#475569;
+}
+
+/* Links */
+.link-uni{
+  color: #0B2A55;
+  font-weight: 900;
+  text-decoration:none;
+}
+.link-uni:hover{ text-decoration: underline; }
+
+/* Botón */
+.btn-uni-primary{
+  border: none;
+  border-radius: 18px;
+  padding: 14px 16px;
+  font-weight: 950;
+  letter-spacing: .2px;
+  background: linear-gradient(180deg, #1D4ED8, #0B2A55);
+  box-shadow: 0 18px 36px rgba(11,42,85,.24);
+}
+.btn-uni-primary:hover{ filter: brightness(1.03); }
+.btn-uni-primary:disabled{ opacity: .55; box-shadow: none; }
+
+.tiny{
+  margin-top: 12px;
+  font-size: 11px;
+  color: #64748B;
+  text-align:center;
+}
+
+.login-footer{
+  margin-top: 14px;
+  text-align:center;
+  font-size: 12px;
+  color: rgba(255,255,255,.72);
+}
+
+/* ═══════════════════════════════════
+   FINGERPRINT LOGIN BUTTON
+═══════════════════════════════════ */
+.fingerprint-login-box{
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.fingerprint-btn{
+  width: 100%;
+  padding: 18px 16px;
+  border-radius: 22px;
+  border: 2px solid rgba(29,78,216,.18);
+  background: linear-gradient(135deg, rgba(29,78,216,.06), rgba(29,78,216,.02));
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: all .25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.fingerprint-btn::before{
+  content:"";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 50%, rgba(29,78,216,.08), transparent 70%);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.fingerprint-btn:hover::before{ opacity: 1; }
+.fingerprint-btn:hover{
+  border-color: rgba(29,78,216,.35);
+  box-shadow: 0 14px 30px rgba(29,78,216,.12);
+  transform: translateY(-2px);
+}
+.fingerprint-btn:active{
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(29,78,216,.10);
+}
+
+.fingerprint-icon-wrap{
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(29,78,216,.12), rgba(29,78,216,.05));
+  border: 1px solid rgba(29,78,216,.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .3s;
+}
+.fingerprint-btn:hover .fingerprint-icon-wrap{
+  background: linear-gradient(135deg, rgba(29,78,216,.18), rgba(29,78,216,.08));
+  box-shadow: 0 8px 20px rgba(29,78,216,.15);
+}
+
+.fingerprint-svg{
+  width: 36px;
+  height: 36px;
+  color: #1D4ED8;
+}
+
+.fingerprint-label{
+  font-weight: 950;
+  font-size: 15px;
+  color: #1e3a8a;
+  letter-spacing: .2px;
+}
+.fingerprint-sublabel{
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Divider */
+.fingerprint-divider{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.divider-line{
+  flex: 1;
+  height: 1px;
+  background: rgba(15,23,42,.12);
+}
+.divider-text{
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════
+   REGISTER FINGERPRINT BOX
+═══════════════════════════════════ */
+.register-fingerprint-box{
+  position: relative;
+  z-index: 1;
+}
+.register-fp-inner{
+  border-radius: 18px;
+  border: 1px solid rgba(29,78,216,.18);
+  background: linear-gradient(135deg, rgba(29,78,216,.06), rgba(29,78,216,.02));
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.register-fp-icon{
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.register-fp-text{
+  flex: 1;
+  min-width: 160px;
+}
+.register-fp-title{
+  font-weight: 950;
+  font-size: 14px;
+  color: #1e3a8a;
+}
+.register-fp-sub{
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.btn-register-fp{
+  border: none;
+  border-radius: 14px;
+  padding: 10px 18px;
+  font-weight: 950;
+  font-size: 13px;
+  background: linear-gradient(180deg, #1D4ED8, #0B2A55);
+  color: #fff;
+  cursor: pointer;
+  transition: filter .15s;
+}
+.btn-register-fp:hover{ filter: brightness(1.05); }
+.btn-skip-fp{
+  border: 1px solid rgba(15,23,42,.10);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 900;
+  font-size: 13px;
+  background: #fff;
+  cursor: pointer;
+}
+.btn-skip-fp:hover{ box-shadow: 0 8px 14px rgba(2,6,23,.06); }
+
+/* ═══════════════════════════════════
+   FINGERPRINT SCAN SCREEN
+═══════════════════════════════════ */
+.fingerprint-scan-card{
+  text-align: center;
+  padding: 40px 28px;
+}
+.fp-scan-content{
+  position: relative;
+  z-index: 1;
+}
+.fp-scan-animation{
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 20px;
+  position: relative;
+}
+.fp-scan-svg{
+  width: 100%;
+  height: 100%;
+  color: #1D4ED8;
+}
+
+/* Scan line animation */
+.fp-scan-line{
+  animation: fpScanMove 2s ease-in-out infinite;
+  opacity: 0.7;
+}
+@keyframes fpScanMove{
+  0%{ transform: translateY(-40px); opacity: 0; }
+  20%{ opacity: 0.7; }
+  80%{ opacity: 0.7; }
+  100%{ transform: translateY(40px); opacity: 0; }
+}
+
+/* Pulse arcs */
+.fp-arc{
+  animation: fpPulse 2.5s ease-in-out infinite;
+}
+.fp-arc2{ animation-delay: 1.2s; }
+@keyframes fpPulse{
+  0%,100%{ opacity: 0.2; }
+  50%{ opacity: 0.6; }
+}
+
+/* Main fingerprint glow */
+.fp-main, .fp-inner, .fp-center{
+  filter: drop-shadow(0 0 6px rgba(29,78,216,.3));
+}
+
+.fp-scan-animation.scanning .fp-main{
+  animation: fpGlow 1.5s ease-in-out infinite;
+}
+@keyframes fpGlow{
+  0%,100%{ filter: drop-shadow(0 0 6px rgba(29,78,216,.3)); }
+  50%{ filter: drop-shadow(0 0 18px rgba(29,78,216,.6)); }
+}
+
+.fp-scan-animation.success .fp-scan-svg{
+  color: #16a34a;
+  transition: color .4s;
+}
+.fp-scan-animation.success .fp-scan-line{
+  animation: none;
+  opacity: 0;
+}
+.fp-scan-animation.success .fp-main{
+  animation: none;
+  filter: drop-shadow(0 0 14px rgba(34,197,94,.5));
+}
+
+.fp-scan-animation.error .fp-scan-svg{
+  color: #dc2626;
+  transition: color .4s;
+}
+.fp-scan-animation.error .fp-scan-line{
+  animation: none;
+  opacity: 0;
+}
+
+.fp-scan-title{
+  font-weight: 950;
+  font-size: 22px;
+  margin: 0;
+  transition: color .3s;
+}
+.fp-scan-sub{
+  font-size: 13px;
+  color: var(--muted);
+  margin: 6px 0 18px;
+  transition: color .3s;
+}
+
+/* Progress */
+.fp-scan-progress{
+  margin: 14px auto;
+  max-width: 280px;
+}
+.fp-progress-track{
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(15,23,42,.08);
+  overflow: hidden;
+}
+.fp-progress-fill{
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1D4ED8, #3b82f6);
+  width: 0%;
+  transition: width .3s ease;
+}
+.fp-progress-fill.success{
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+}
+.fp-progress-label{
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.btn-cancel-fp{
+  margin-top: 18px;
+  border: 1px solid rgba(15,23,42,.10);
+  border-radius: 16px;
+  padding: 10px 20px;
+  font-weight: 900;
+  font-size: 13px;
+  background: rgba(255,255,255,.92);
+  cursor: pointer;
+  color: var(--text);
+  position: relative;
+  z-index: 1;
+}
+.btn-cancel-fp:hover{
+  box-shadow: 0 8px 18px rgba(2,6,23,.08);
+}
+
+/* ═══════════════════════════════════
+   OCULTAR HUELLA EN DESKTOP (respaldo CSS)
+═══════════════════════════════════ */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .fingerprint-login-box{
+    display: none !important;
+  }
+  .register-fingerprint-box{
+    display: none !important;
+  }
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+@media (max-width:520px){
+  .login-card{ padding: 22px; }
+  .brand-logo{ width: 96px; height: 96px; }
+  .brand-name{ font-size: 18px; }
+  .register-fp-inner{ flex-direction: column; text-align: center; }
+  .fingerprint-scan-card{ padding: 30px 20px; }
+}

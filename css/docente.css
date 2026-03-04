@@ -1,0 +1,41 @@
+body{
+font-family:Inter,Arial;
+background:#f1f5f9;
+margin:0;
+}
+
+.docHeader{
+background:#0B2A55;
+color:#fff;
+padding:16px;
+display:flex;
+justify-content:space-between;
+}
+
+.docMain{
+padding:20px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.docCard{
+background:#fff;
+padding:20px;
+border-radius:16px;
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td,th{
+padding:8px;
+border-bottom:1px solid #ddd;
+}
+
+input{
+width:60px;
+}

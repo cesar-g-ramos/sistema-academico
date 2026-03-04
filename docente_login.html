@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portal Docente</title>
+
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body class="login-bg">
+
+<main class="container min-vh-100 d-flex align-items-center justify-content-center">
+
+<div class="login-wrap">
+
+<div class="brand-center">
+<img src="assets/logo.png" class="brand-logo brand-logo--seal">
+<div class="brand-name">Portal Docente</div>
+<div class="brand-sub">Universidad Nacional del Suroccidente</div>
+</div>
+
+<div class="login-card">
+
+<h1 class="login-title">Ingreso Docente</h1>
+
+<label class="form-label">Correo docente</label>
+<input id="docEmail" class="form-control input-uni">
+
+<label class="form-label mt-3">Contraseña</label>
+<input id="docPass" type="password" class="form-control input-uni">
+
+<button id="btnDocLogin" class="btn btn-uni-primary btn-lg w-100 mt-3">
+Entrar
+</button>
+
+</div>
+
+</div>
+
+</main>
+
+<script>
+
+document.getElementById("btnDocLogin").onclick=function(){
+
+localStorage.setItem("sea_docente","1");
+
+window.location.href="docente_dashboard.html";
+
+};
+
+</script>
+
+</body>
+</html>

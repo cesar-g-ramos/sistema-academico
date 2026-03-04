@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Administrador | Universidad</title>
+
+<link rel="stylesheet" href="css/admin.css">
+
+</head>
+
+<body>
+
+<header class="adminHeader">
+
+<div class="adminBrand">
+
+<img src="assets/logo.png">
+
+<div>
+<h2>Panel Administrativo</h2>
+<span>Universidad Nacional del Suroccidente</span>
+</div>
+
+</div>
+
+<button onclick="logout()">Cerrar sesión</button>
+
+</header>
+
+<main class="adminMain">
+
+<section class="adminStats">
+
+<div class="statBox">
+<h4>Estudiantes</h4>
+<div id="statStudents">0</div>
+</div>
+
+<div class="statBox">
+<h4>Docentes</h4>
+<div id="statTeachers">0</div>
+</div>
+
+<div class="statBox">
+<h4>Materias</h4>
+<div id="statCourses">0</div>
+</div>
+
+<div class="statBox">
+<h4>Aspirantes</h4>
+<div id="statApplicants">0</div>
+</div>
+
+</section>
+
+<section class="adminGrid">
+
+<div class="adminCard">
+
+<h3>Estudiantes registrados</h3>
+
+<div id="studentsList"></div>
+
+</div>
+
+<div class="adminCard">
+
+<h3>Docentes</h3>
+
+<input id="teacherName" placeholder="Nombre docente">
+
+<button onclick="addTeacher()">Agregar docente</button>
+
+<div id="teachersList"></div>
+
+</div>
+
+<div class="adminCard">
+
+<h3>Materias</h3>
+
+<input id="materiaNombre" placeholder="Nueva materia">
+
+<button onclick="addMateria()">Agregar materia</button>
+
+<div id="materiasList"></div>
+
+</div>
+
+<div class="adminCard">
+
+<h3>Programas</h3>
+
+<input id="programaNombre" placeholder="Nuevo programa">
+
+<button onclick="addPrograma()">Agregar programa</button>
+
+<div id="programasList"></div>
+
+</div>
+
+<div class="adminCard">
+
+<h3>Aspirantes</h3>
+
+<div id="aspirantesList"></div>
+
+</div>
+
+<div class="adminCard">
+
+<h3>Actividad del sistema</h3>
+
+<div id="activityLog"></div>
+
+</div>
+
+</section>
+
+</main>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>

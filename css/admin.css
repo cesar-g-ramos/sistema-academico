@@ -1,0 +1,172 @@
+body{
+font-family:Inter,Arial;
+margin:0;
+background:#F7FAFF;
+}
+
+/* LOGIN */
+
+.adminLoginBg{
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+background:linear-gradient(180deg,#07162E,#0B2A55);
+}
+
+.adminLoginCard{
+background:#fff;
+padding:40px;
+border-radius:20px;
+text-align:center;
+width:320px;
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.adminLogo{
+width:80px;
+margin-bottom:10px;
+}
+
+.adminLoginCard input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.adminLoginCard button{
+margin-top:14px;
+padding:12px;
+width:100%;
+background:#1D4ED8;
+color:#fff;
+border:none;
+border-radius:12px;
+font-weight:900;
+cursor:pointer;
+}
+
+/* HEADER */
+
+.adminHeader{
+background:#0B2A55;
+color:#fff;
+padding:18px 26px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.adminBrand{
+display:flex;
+gap:10px;
+align-items:center;
+}
+
+.adminBrand img{
+width:50px;
+}
+
+/* MAIN */
+
+.adminMain{
+padding:30px;
+}
+
+/* STATS */
+
+.adminStats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:16px;
+margin-bottom:20px;
+}
+
+.statBox{
+background:#fff;
+padding:18px;
+border-radius:14px;
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+text-align:center;
+}
+
+.statBox h4{
+margin:0;
+font-size:13px;
+color:#64748B;
+}
+
+.statBox div{
+font-size:28px;
+font-weight:900;
+margin-top:4px;
+}
+
+/* GRID */
+
+.adminGrid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.adminCard{
+background:#fff;
+padding:20px;
+border-radius:16px;
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.adminCard h3{
+margin-top:0;
+color:#0B2A55;
+}
+
+.adminCard input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+.adminCard button{
+margin-top:10px;
+padding:10px 16px;
+background:#1D4ED8;
+color:#fff;
+border:none;
+border-radius:10px;
+font-weight:900;
+cursor:pointer;
+}
+
+.itemRow{
+padding:8px;
+border-bottom:1px solid #eee;
+font-size:13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.adminGrid{
+grid-template-columns:1fr 1fr;
+}
+
+.adminStats{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.adminGrid{
+grid-template-columns:1fr;
+}
+
+}

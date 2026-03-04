@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analítica Académica | Portal Académico</title>
+
+<link rel="stylesheet" href="css/notas.css">
+<link rel="stylesheet" href="css/analitica.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="page-bg">
+
+<header class="topbar">
+
+<a class="brand" href="dashboard.html">
+<img src="assets/logo.png">
+<div class="brand-txt">
+<div class="t1">Portal Académico</div>
+<div class="t2">Universidad Nacional del Suroccidente</div>
+</div>
+</a>
+
+<div class="userbox">
+<button class="userbtn" id="userBtn">
+<img id="userAvatarTop" class="userAvatar">
+<div class="usermeta">
+<div id="userNameTop" class="uname"></div>
+<div id="userEmailTop" class="umail"></div>
+</div>
+</button>
+</div>
+
+</header>
+
+<main class="shell">
+
+<aside class="sidebar">
+
+<div class="sideHead">
+<div class="sideTitle">Menú estudiante</div>
+<div class="sideSub">Navegación</div>
+</div>
+
+<div class="folders">
+
+<section class="folder open">
+
+<button class="folderBtn">
+<span class="fleft">📁 Académico</span>
+<span>▾</span>
+</button>
+
+<div class="folderItems">
+<a href="notas.html">📊 Notas</a>
+<a href="horario.html">📅 Horario</a>
+<a href="calendario.html">🗓️ Calendario</a>
+<a class="active" href="analitica.html">📈 Analítica</a>
+</div>
+
+</section>
+
+<section class="folder">
+
+<button class="folderBtn">
+<span class="fleft">📁 Matrícula</span>
+<span>▾</span>
+</button>
+
+<div class="folderItems">
+<a href="matricula_financiera.html">💳 Matrícula financiera</a>
+<a href="matricula.html">📚 Matrícula académica</a>
+</div>
+
+</section>
+
+<section class="folder">
+
+<button class="folderBtn">
+<span class="fleft">📁 Documentos</span>
+<span>▾</span>
+</button>
+
+<div class="folderItems">
+<a href="certificados.html">📄 Certificados</a>
+<a href="carnet.html">🪪 Carnet digital</a>
+</div>
+
+</section>
+
+</div>
+
+</aside>
+
+<section class="main">
+
+<section class="hero">
+
+<h1 class="h1">Analítica Académica</h1>
+
+<p class="hsub">
+Seguimiento de tu rendimiento académico.
+</p>
+
+</section>
+
+<section class="statsGrid">
+
+<div class="statCard">
+<div class="statLabel">Promedio actual</div>
+<div class="statValue" id="avgValue"></div>
+</div>
+
+<div class="statCard">
+<div class="statLabel">Créditos aprobados</div>
+<div class="statValue" id="creditsOk"></div>
+</div>
+
+<div class="statCard">
+<div class="statLabel">Créditos pendientes</div>
+<div class="statValue" id="creditsPending"></div>
+</div>
+
+<div class="statCard">
+<div class="statLabel">Progreso programa</div>
+<div class="statValue" id="progressValue"></div>
+</div>
+
+</section>
+
+<section class="grid2">
+
+<section class="card">
+
+<div class="cardTitle">Promedio por asignatura</div>
+
+<canvas id="chartNotas"></canvas>
+
+</section>
+
+<section class="card">
+
+<div class="cardTitle">Créditos aprobados vs pendientes</div>
+
+<canvas id="chartCreditos"></canvas>
+
+</section>
+
+</section>
+
+<footer class="foot">
+© 2026 • Universidad Nacional del Suroccidente
+</footer>
+
+</section>
+
+</main>
+
+<script src="js/app.js"></script>
+<script src="js/analitica.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Solicitudes Académicas | Portal Académico</title>
+
+<link rel="stylesheet" href="css/notas.css">
+<link rel="stylesheet" href="css/solicitudes.css">
+
+</head>
+
+<body class="page-bg">
+
+<header class="topbar">
+
+<a class="brand" href="dashboard.html">
+<img src="assets/logo.png">
+<div class="brand-txt">
+<div class="t1">Portal Académico</div>
+<div class="t2">Universidad Nacional del Suroccidente</div>
+</div>
+</a>
+
+</header>
+
+<main class="shell">
+
+<aside class="sidebar">
+
+<div class="sideHead">
+<div class="sideTitle">Menú estudiante</div>
+<div class="sideSub">Navegación</div>
+</div>
+
+<div class="folders">
+
+<section class="folder open">
+
+<button class="folderBtn">
+<span class="fleft">📁 Académico</span>
+<span>▾</span>
+</button>
+
+<div class="folderItems">
+
+<a href="notas.html">📊 Notas</a>
+<a href="horario.html">📅 Horario</a>
+<a href="calendario.html">🗓️ Calendario</a>
+<a href="analitica.html">📈 Analítica</a>
+<a href="pensum.html">📚 Pensum</a>
+<a href="simulador.html">🧮 Simulador</a>
+<a href="historial.html">📑 Historial</a>
+<a class="active" href="solicitudes.html">📋 Solicitudes</a>
+
+</div>
+
+</section>
+
+</div>
+
+</aside>
+
+<section class="main">
+
+<section class="hero">
+
+<h1 class="h1">Solicitudes Académicas</h1>
+
+<p class="hsub">
+Envía solicitudes formales a la coordinación académica.
+</p>
+
+</section>
+
+<section class="grid2">
+
+<section class="card">
+
+<div class="cardTitle">Nueva solicitud</div>
+
+<div class="formField">
+<label>Tipo de solicitud</label>
+
+<select id="tipoSolicitud">
+
+<option>Cancelación de asignatura</option>
+<option>Cambio de grupo</option>
+<option>Homologación</option>
+<option>Aplazamiento de semestre</option>
+<option>Reingreso</option>
+<option>Otra solicitud</option>
+
+</select>
+
+</div>
+
+<div class="formField">
+<label>Descripción</label>
+
+<textarea id="descripcionSolicitud" rows="4"></textarea>
+
+</div>
+
+<button class="btnPrimary btnFull" id="btnEnviarSolicitud">
+Enviar solicitud
+</button>
+
+<div id="solToast" class="solToast"></div>
+
+</section>
+
+<section class="card">
+
+<div class="cardHead">
+<div class="cardTitle">Historial de solicitudes</div>
+<div id="solCount" class="cardMeta">0</div>
+</div>
+
+<div id="solEmpty" class="solEmpty">
+No hay solicitudes registradas.
+</div>
+
+<div id="solList"></div>
+
+</section>
+
+</section>
+
+<footer class="foot">
+© 2026 • Universidad Nacional del Suroccidente
+</footer>
+
+</section>
+
+</main>
+
+<script src="js/app.js"></script>
+<script src="js/solicitudes.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simulador Académico | Portal Académico</title>
+
+<link rel="stylesheet" href="css/notas.css">
+<link rel="stylesheet" href="css/simulador.css">
+
+</head>
+
+<body class="page-bg">
+
+<header class="topbar">
+
+<a class="brand" href="dashboard.html">
+<img src="assets/logo.png">
+<div class="brand-txt">
+<div class="t1">Portal Académico</div>
+<div class="t2">Universidad Nacional del Suroccidente</div>
+</div>
+</a>
+
+</header>
+
+<main class="shell">
+
+<aside class="sidebar">
+
+<div class="sideHead">
+<div class="sideTitle">Menú estudiante</div>
+<div class="sideSub">Navegación</div>
+</div>
+
+<div class="folders">
+
+<section class="folder open">
+
+<button class="folderBtn">
+<span class="fleft">📁 Académico</span>
+<span>▾</span>
+</button>
+
+<div class="folderItems">
+
+<a href="notas.html">📊 Notas</a>
+<a href="horario.html">📅 Horario</a>
+<a href="calendario.html">🗓️ Calendario</a>
+<a href="analitica.html">📈 Analítica</a>
+<a href="pensum.html">📚 Pensum</a>
+<a class="active" href="simulador.html">🧮 Simulador</a>
+
+</div>
+
+</section>
+
+</div>
+
+</aside>
+
+<section class="main">
+
+<section class="hero">
+
+<h1 class="h1">Simulador de Promedio</h1>
+
+<p class="hsub">
+Calcula tu promedio académico proyectado.
+</p>
+
+</section>
+
+<section class="grid2">
+
+<section class="card">
+
+<div class="cardTitle">Simulación</div>
+
+<div class="formField">
+<label>Nota corte 1</label>
+<input id="n1" type="number" step="0.1" min="0" max="5">
+</div>
+
+<div class="formField">
+<label>Nota corte 2</label>
+<input id="n2" type="number" step="0.1" min="0" max="5">
+</div>
+
+<div class="formField">
+<label>Nota corte 3</label>
+<input id="n3" type="number" step="0.1" min="0" max="5">
+</div>
+
+<button class="btnPrimary btnFull" id="btnCalc">
+Calcular promedio
+</button>
+
+</section>
+
+<section class="card">
+
+<div class="cardTitle">Resultado</div>
+
+<div class="resultBox">
+
+<div class="resultItem">
+Promedio final
+<div id="promedioSim" class="resultValue">—</div>
+</div>
+
+<div class="resultItem">
+Estado
+<div id="estadoSim" class="resultValue">—</div>
+</div>
+
+<div class="resultItem">
+Riesgo académico
+<div id="riesgoSim" class="resultValue">—</div>
+</div>
+
+</div>
+
+</section>
+
+</section>
+
+<footer class="foot">
+© 2026 • Universidad Nacional del Suroccidente
+</footer>
+
+</section>
+
+</main>
+
+<script src="js/app.js"></script>
+<script src="js/simulador.js"></script>
+
+</body>
+</html>

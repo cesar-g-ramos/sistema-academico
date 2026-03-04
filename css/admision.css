@@ -1,0 +1,77 @@
+body{
+font-family:Inter,Arial;
+margin:0;
+background:#f1f5f9;
+}
+
+.admHeader{
+
+background:#0B2A55;
+color:#fff;
+padding:18px;
+text-align:center;
+
+}
+
+.admMain{
+
+padding:40px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+
+}
+
+.admCard{
+
+background:#fff;
+padding:24px;
+border-radius:18px;
+box-shadow:0 10px 22px rgba(0,0,0,.08);
+
+}
+
+.admCard input,
+.admCard select{
+
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #ddd;
+
+}
+
+.admCard button{
+
+margin-top:14px;
+padding:12px 20px;
+background:#1D4ED8;
+color:#fff;
+border:none;
+border-radius:10px;
+font-weight:900;
+cursor:pointer;
+
+}
+
+.aspItem{
+
+padding:10px;
+border-bottom:1px solid #eee;
+
+}
+
+.aprobado{
+
+color:#16a34a;
+font-weight:900;
+
+}
+
+.rechazado{
+
+color:#dc2626;
+font-weight:900;
+
+}

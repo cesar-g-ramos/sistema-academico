@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Panel Docente</title>
+
+<link rel="stylesheet" href="css/docente.css">
+
+</head>
+
+<body>
+
+<header class="docHeader">
+
+<h2>Panel Docente</h2>
+
+<button onclick="logout()">Cerrar sesión</button>
+
+</header>
+
+<main class="docMain">
+
+<section class="docCard">
+
+<h3>Materias asignadas</h3>
+
+<div id="materiasDocente"></div>
+
+</section>
+
+<section class="docCard">
+
+<h3>Registro de notas</h3>
+
+<select id="materiaSelect"></select>
+
+<table id="tablaNotas">
+
+<thead>
+
+<tr>
+<th>Estudiante</th>
+<th>Corte 1</th>
+<th>Corte 2</th>
+<th>Corte 3</th>
+</tr>
+
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+<button onclick="guardarNotas()">Publicar notas</button>
+
+</section>
+
+</main>
+
+<script src="js/docente.js"></script>
+
+</body>
+</html>
